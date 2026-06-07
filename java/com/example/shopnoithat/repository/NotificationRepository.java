@@ -1,0 +1,17 @@
+package com.example.shopnoithat.repository;
+
+import com.example.shopnoithat.entity.Notification;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface NotificationRepository extends JpaRepository<Notification, Long> {
+    long countByIsReadFalse();
+    long countByIsReadFalseAndUserId(Long userId);
+    List<Notification> findByUserIdOrderByCreatedAtDesc(Long userId);
+    List<Notification> findAllByOrderByCreatedAtDesc();
+
+    Page<Notification> findAll(Pageable pageable);
+    Page<Notification> findByTitleContainingIgnoreCaseOrContentContainingIgnoreCase(String title, String content, Pageable pageable);
+}
